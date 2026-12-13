@@ -22,6 +22,27 @@ dialog{background:var(--bg);color:inherit;color:var(--fg);border:1px solid var(-
 @media(max-aspect-ratio: 1/1),(max-width:720px){
 body{display:block}main{width:100%}article{height:auto;padding:22px 4% 45px}header{position:static;justify-content:space-between}.brand{font-size:clamp(10px,2.8cqw,17px);line-height:1.6;border-width:3px;padding-left:10px}.brand b{display:block}nav{font-size:clamp(10px,2.4cqw,14px)}nav button{padding:9px}i,svg{display:none}section{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:18px 1%}h1{position:static;font-size:9.1cqw;letter-spacing:-.055em}h1:after{height:2px;width:9cqw}.tile{position:relative;inset:auto;width:100%;font-size:4cqw}.tile span{position:static;display:block;margin-top:-3cqw;min-height:2.2em}}
 @media(prefers-reduced-motion:reduce){img{transition:none}}
+/* Soft horizon: the previous frame stays opaque behind the moving light. */
+@keyframes sunset{from{mask-position:0 100%}to{mask-position:0 0%}}
+@keyframes sunrise{from{mask-position:0 0%}to{mask-position:0 100%}}
+@keyframes amber{0%,100%{opacity:0}42%{opacity:.23}65%{opacity:.14}}
+@media(prefers-reduced-motion:no-preference){
+::view-transition{pointer-events:none}
+@keyframes twilight{0%,100%{filter:none}45%{filter:sepia(.28) saturate(1.18) brightness(1.055)}}
+::view-transition-group(root){animation:twilight 1.4s ease-in-out both}
+::view-transition-image-pair(root){isolation:isolate}
+::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal;animation:none;opacity:1}
+::view-transition-new(root){mask-image:linear-gradient(to bottom,transparent 32%,#0002 42%,#000e 58%,black 68%);mask-size:100% 320%;animation:sunrise 1.4s cubic-bezier(.42,0,.58,1) both}
+.dark::view-transition-new(root){mask-image:linear-gradient(to bottom,black 32%,#000e 42%,#0002 58%,transparent 68%);animation-name:sunset}
+html:after{content:"";position:fixed;inset:0;pointer-events:none;opacity:0;z-index:100;background:radial-gradient(ellipse 85% 60% at 58% 100%,#ffae48,transparent);mix-blend-mode:screen}
+html.dusk-glow:after{animation:amber 1.4s ease both}
+@supports not (view-transition-name:root){
+body,nav button,svg,header,nav,.brand{transition:background-color 1.25s,color 1.25s,border-color 1.25s,stroke 1.25s}
+.tile .day,.tile .night{display:block!important;transition:opacity 1.25s,transform .24s}
+.tile .night{position:absolute;inset:0;opacity:0}
+.dark .tile .night{opacity:1}.dark .tile .day{opacity:0}
+}
+}
 </style>
 <main><article><header><div class="brand"><b>Valerii Karbovskyi</b>Unity Developer</div><i></i><nav aria-label="Color theme"><button>Light</button>/<button>Dark</button></nav></header>
 <svg viewBox="0 0 1440 810" aria-hidden="true"><path d="M476 306L497 298H560L600 245H666 M361 371L340 389V514L410 564 M547 617H625L665 655H730 M883 638H922L966 572H1032V554L981 502V440 M1002 355V329L1040 283L1106 254 M1005 426L1055 497H1111L1179 578"/></svg>
@@ -30,7 +51,23 @@ body{display:block}main{width:100%}article{height:auto;padding:22px 4% 45px}head
 <script>
 const root=document.documentElement,buttons=document.querySelectorAll('nav button'),modal=document.querySelector('dialog');
 function theme(dark){root.classList.toggle('dark',dark);buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(Boolean(i)===dark)))}
-theme(root.classList.contains('dark'));buttons.forEach((b,i)=>b.onclick=()=>{theme(!!i);try{localStorage.theme=i?'dark':'light'}catch{}})
+theme(root.classList.contains('dark'));
+let running;
+function switchSky(dark){
+ if(dark===root.classList.contains('dark'))return;
+ try{localStorage.theme=dark?'dark':'light'}catch{}
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){theme(dark);return}
+ if(running)running.skipTransition();
+ root.classList.remove('dusk-glow');
+ if(!document.startViewTransition||!CSS.supports('mask-image','linear-gradient(black,transparent)')){
+   theme(dark);root.classList.add('dusk-glow');setTimeout(()=>root.classList.remove('dusk-glow'),1450);return
+ }
+ const change=document.startViewTransition(()=>theme(dark));
+ running=change;
+ change.finished.then(()=>{if(running===change)running=null});
+}
+buttons.forEach((b,i)=>b.onclick=()=>switchSky(Boolean(i)));
+
 const details=['Valerii Karbovskyi · Unity Developer and founder of White Deer.','Game development in Unity.','Artificial intelligence in creative and development workflows.','Creative work for advertising.','Unity development, ad creation and founding White Deer.','White Deer · Founded by Valerii Karbovskyi.','AI-assisted coding and prototyping.'];
 document.querySelectorAll('.tile').forEach((b,i)=>b.onclick=()=>{modal.querySelector('div').replaceChildren(...Array.from(b.querySelectorAll('img'),a=>a.cloneNode()));modal.querySelector('h2').innerText=b.innerText.replaceAll('\n',' ');modal.querySelector('p').textContent=details[i];modal.showModal()});
 modal.querySelector('button').onclick=()=>modal.close();modal.onclick=e=>{if(e.target===modal)modal.close()}
