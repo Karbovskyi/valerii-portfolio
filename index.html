@@ -72,14 +72,14 @@ nav button:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
 .about-modal .ab-close:hover,.about-modal .ab-close:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
 .ab-scroll{overflow:auto;margin:14px 8px 14px 0;padding:clamp(12px,2.4vw,36px) clamp(14px,4.6vw,66px) clamp(14px,2vw,30px) clamp(20px,5vw,72px);scrollbar-width:thin;scrollbar-color:var(--accent) transparent}
 .ab-scroll::-webkit-scrollbar{width:6px}.ab-scroll::-webkit-scrollbar-thumb{background:var(--accent);border-radius:6px}
-.ab-head{display:grid;grid-template-columns:clamp(110px,12vw,170px) 1px 1fr;align-items:center;gap:clamp(18px,3vw,44px);padding:0 56px clamp(20px,2.4vw,30px) 0}
+.ab-head,.ab-row{display:grid;grid-template-columns:minmax(170px,27%) 1px 1fr;gap:clamp(18px,3vw,44px)}.ab-head{align-items:center;padding:0 0 clamp(20px,2.4vw,30px)}.ab-head .ab-bust{width:min(100%,170px);justify-self:center}.ab-head>div:last-child{padding-right:52px}
 .ab-head .ab-bust img{width:100%;margin:0;filter:none}
 .ab-head .ab-vl,.ab-row .ab-vl{align-self:stretch;background:var(--line)}
 .ab-serif{font-family:'PT Serif',Georgia,'Times New Roman',serif}
 .ab-head h2{font-size:clamp(30px,3.6vw,54px);font-weight:700;letter-spacing:.02em;text-transform:uppercase;line-height:1.05}
 .ab-hello{margin:.35em 0 0;font-size:clamp(19px,1.9vw,28px);line-height:1.3}
 .ab-intro{margin:.7em 0 0;font-size:clamp(14px,1.08vw,17px);line-height:1.55;color:color-mix(in srgb,var(--fg) 80%,transparent)}
-.ab-row{display:grid;grid-template-columns:minmax(170px,27%) 1px 1fr;gap:clamp(18px,3vw,44px);border-top:1px solid var(--line);padding:clamp(20px,2.3vw,30px) 0}
+.ab-row{border-top:1px solid var(--line);padding:clamp(20px,2.3vw,30px) 0}
 .ab-row h3{margin:0;font-size:clamp(21px,2vw,30px);font-weight:700;line-height:1.2}
 .ab-row h3:after{content:'';display:block;width:48px;height:3px;border-radius:2px;background:var(--accent);margin-top:.6em}
 .ab-row p{margin:0;font-size:clamp(14px,1.08vw,17px);line-height:1.6}
@@ -87,8 +87,8 @@ nav button:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
 .ab-row li{counter-increment:ab;display:grid;grid-template-columns:34px 1fr;gap:16px;align-items:start;font-size:clamp(14px,1.08vw,17px);line-height:1.6}
 .ab-row li:before{content:counter(ab);display:grid;place-items:center;width:32px;height:32px;border:1.5px solid var(--accent);border-radius:50%;font-family:'PT Serif',Georgia,serif;font-weight:700;font-size:15px;line-height:1;margin-top:-.1em}
 .ab-outro{margin:0;border-top:1px solid var(--line);padding-top:clamp(18px,2vw,26px);text-align:center;font-size:clamp(16px,1.35vw,21px);font-style:italic;color:color-mix(in srgb,var(--fg) 85%,transparent)}
-@media(max-width:720px){.ab-head{grid-template-columns:96px 1px 1fr;gap:16px;padding-right:44px}.ab-row{grid-template-columns:1fr;gap:12px}.ab-row .ab-vl{display:none}.ab-row h3:after{margin-top:.45em}.ab-row li{grid-template-columns:30px 1fr;gap:12px}.ab-row li:before{width:28px;height:28px;font-size:13px}.about-modal .ab-close{width:38px;height:38px;font-size:22px}}
-@media(max-width:440px){.ab-head{grid-template-columns:1fr;justify-items:start;padding-right:40px}.ab-head .ab-bust{width:90px}.ab-head .ab-vl{display:none}}
+@media(max-width:720px){.ab-head{grid-template-columns:96px 1px 1fr;gap:16px}.ab-head>div:last-child{padding-right:36px}.ab-row{grid-template-columns:1fr;gap:12px}.ab-row .ab-vl{display:none}.ab-row h3:after{margin-top:.45em}.ab-row li{grid-template-columns:30px 1fr;gap:12px}.ab-row li:before{width:28px;height:28px;font-size:13px}.about-modal .ab-close{width:38px;height:38px;font-size:22px}}
+@media(max-width:440px){.ab-head{grid-template-columns:1fr;justify-items:start}.ab-head .ab-bust{width:90px;justify-self:start}.ab-head .ab-vl{display:none}}
 </style>
 <main><article><header><div class="brand"><b class="name sw"><span class="en">Valerii Karbovskyi</span><span class="uk">Валерій Карбовський</span></b>Senior Unity Developer</div><i></i><div class="lang"><button class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3Z"/></svg><span class="lang-code sw"><span class="en">EN</span><span class="uk">UA</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button><div class="lang-menu" hidden><button type="button" data-lang="uk"><b>UA</b>Українська</button><button type="button" data-lang="en"><b>EN</b>English</button></div></div><nav aria-label="Color theme"><button class="sw"><span class="en">Light</span><span class="uk">Світла</span></button><span aria-hidden="true">/</span><button class="sw"><span class="en">Dark</span><span class="uk">Темна</span></button></nav></header>
 <svg viewBox="0 0 1440 810" aria-hidden="true"><path d="M437 329L497 298H560L600 245H692 M394 343L340 389V514L448 591 M514 617H625L665 655H765 M845 638H922L966 572H1032V554L981 502V399 M1002 394V329L1040 283L1145 237 M978 388L1055 497H1111L1222 629"/></svg>
