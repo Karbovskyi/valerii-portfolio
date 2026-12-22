@@ -67,7 +67,7 @@ nav button:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
 @media(max-aspect-ratio:1/1),(max-width:720px){header{flex-wrap:wrap;gap:10px}.brand{margin-right:auto}.brand b.name{display:grid}.lang{font-size:clamp(10px,2.4cqw,14px)}.lang-btn{padding:10px 12px}}
 /* About Me: a long-read window with a header and question rows (heading left, answer right). */
 .about-modal{width:min(94vw,1120px);max-width:none;max-height:min(90svh,860px);padding:0;border:1px solid var(--line);border-radius:22px;background:var(--bg);color:var(--fg);text-align:left;overflow:hidden;box-shadow:0 30px 80px #0000004d}
-.about-modal[open]{display:flex;flex-direction:column}
+.about-modal[open]{display:flex;flex-direction:column}html:not(.dark) .about-modal{border:2px solid var(--accent)}
 .about-modal .ab-close{position:absolute;right:clamp(12px,1.6vw,22px);top:clamp(12px,1.6vw,22px);z-index:2;display:grid;place-items:center;width:44px;height:44px;border:1.5px solid var(--fg);border-radius:8px;font-size:26px;line-height:1;background:var(--bg);transition:border-color .2s,color .2s}
 .about-modal .ab-close:hover,.about-modal .ab-close:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
 .ab-scroll{overflow:auto;margin:14px 8px 14px 0;padding:clamp(12px,2.4vw,36px) clamp(14px,4.6vw,66px) clamp(14px,2vw,30px) clamp(20px,5vw,72px);scrollbar-width:thin;scrollbar-color:var(--accent) transparent}
