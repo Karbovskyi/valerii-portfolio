@@ -64,11 +64,36 @@ nav button:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
 .lang-menu button{display:flex;align-items:center;gap:.8em;padding:.6em 1em;border-radius:.85em;text-align:left;white-space:nowrap;transition:background-color .2s}
 .lang-menu b{font-weight:600;letter-spacing:.08em}
 .lang-menu button:not([aria-pressed=true]):hover{background:color-mix(in srgb,var(--accent) 14%,transparent)}
-@media(max-aspect-ratio:1/1),(max-width:720px){header{flex-wrap:wrap;gap:10px}.brand{margin-right:auto}.brand b.name{display:grid}.lang{font-size:clamp(10px,2.4cqw,14px)}.lang-btn{padding:10px 12px}}</style>
+@media(max-aspect-ratio:1/1),(max-width:720px){header{flex-wrap:wrap;gap:10px}.brand{margin-right:auto}.brand b.name{display:grid}.lang{font-size:clamp(10px,2.4cqw,14px)}.lang-btn{padding:10px 12px}}
+/* About Me: a long-read window with a header and question rows (heading left, answer right). */
+.about-modal{width:min(94vw,1120px);max-width:none;max-height:min(90svh,860px);padding:0;border:1px solid var(--line);border-radius:22px;background:var(--bg);color:var(--fg);text-align:left;overflow:hidden;box-shadow:0 30px 80px #0000004d}
+.about-modal[open]{display:flex;flex-direction:column}
+.about-modal .ab-close{position:absolute;right:clamp(12px,1.6vw,22px);top:clamp(12px,1.6vw,22px);z-index:2;display:grid;place-items:center;width:44px;height:44px;border:1.5px solid var(--fg);border-radius:8px;font-size:26px;line-height:1;background:var(--bg);transition:border-color .2s,color .2s}
+.about-modal .ab-close:hover,.about-modal .ab-close:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
+.ab-scroll{overflow:auto;margin:14px 8px 14px 0;padding:clamp(12px,2.4vw,36px) clamp(14px,4.6vw,66px) clamp(14px,2vw,30px) clamp(20px,5vw,72px);scrollbar-width:thin;scrollbar-color:var(--accent) transparent}
+.ab-scroll::-webkit-scrollbar{width:6px}.ab-scroll::-webkit-scrollbar-thumb{background:var(--accent);border-radius:6px}
+.ab-head{display:grid;grid-template-columns:clamp(110px,12vw,170px) 1px 1fr;align-items:center;gap:clamp(18px,3vw,44px);padding:0 56px clamp(20px,2.4vw,30px) 0}
+.ab-head .ab-bust img{width:100%;margin:0;filter:none}
+.ab-head .ab-vl,.ab-row .ab-vl{align-self:stretch;background:var(--line)}
+.ab-serif{font-family:'PT Serif',Georgia,'Times New Roman',serif}
+.ab-head h2{font-size:clamp(30px,3.6vw,54px);font-weight:700;letter-spacing:.02em;text-transform:uppercase;line-height:1.05}
+.ab-hello{margin:.35em 0 0;font-size:clamp(19px,1.9vw,28px);line-height:1.3}
+.ab-intro{margin:.7em 0 0;font-size:clamp(14px,1.08vw,17px);line-height:1.55;color:color-mix(in srgb,var(--fg) 80%,transparent)}
+.ab-row{display:grid;grid-template-columns:minmax(170px,27%) 1px 1fr;gap:clamp(18px,3vw,44px);border-top:1px solid var(--line);padding:clamp(20px,2.3vw,30px) 0}
+.ab-row h3{margin:0;font-size:clamp(21px,2vw,30px);font-weight:700;line-height:1.2}
+.ab-row h3:after{content:'';display:block;width:48px;height:3px;border-radius:2px;background:var(--accent);margin-top:.6em}
+.ab-row p{margin:0;font-size:clamp(14px,1.08vw,17px);line-height:1.6}
+.ab-row ol{list-style:none;margin:0;padding:0;display:grid;gap:clamp(10px,1vw,14px);counter-reset:ab}
+.ab-row li{counter-increment:ab;display:grid;grid-template-columns:34px 1fr;gap:16px;align-items:start;font-size:clamp(14px,1.08vw,17px);line-height:1.6}
+.ab-row li:before{content:counter(ab);display:grid;place-items:center;width:32px;height:32px;border:1.5px solid var(--accent);border-radius:50%;font-family:'PT Serif',Georgia,serif;font-weight:700;font-size:15px;line-height:1;margin-top:-.1em}
+.ab-outro{margin:0;border-top:1px solid var(--line);padding-top:clamp(18px,2vw,26px);text-align:center;font-size:clamp(16px,1.35vw,21px);font-style:italic;color:color-mix(in srgb,var(--fg) 85%,transparent)}
+@media(max-width:720px){.ab-head{grid-template-columns:96px 1px 1fr;gap:16px;padding-right:44px}.ab-row{grid-template-columns:1fr;gap:12px}.ab-row .ab-vl{display:none}.ab-row h3:after{margin-top:.45em}.ab-row li{grid-template-columns:30px 1fr;gap:12px}.ab-row li:before{width:28px;height:28px;font-size:13px}.about-modal .ab-close{width:38px;height:38px;font-size:22px}}
+@media(max-width:440px){.ab-head{grid-template-columns:1fr;justify-items:start;padding-right:40px}.ab-head .ab-bust{width:90px}.ab-head .ab-vl{display:none}}
+</style>
 <main><article><header><div class="brand"><b class="name sw"><span class="en">Valerii Karbovskyi</span><span class="uk">Валерій Карбовський</span></b>Senior Unity Developer</div><i></i><div class="lang"><button class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3Z"/></svg><span class="lang-code sw"><span class="en">EN</span><span class="uk">UA</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button><div class="lang-menu" hidden><button type="button" data-lang="uk"><b>UA</b>Українська</button><button type="button" data-lang="en"><b>EN</b>English</button></div></div><nav aria-label="Color theme"><button class="sw"><span class="en">Light</span><span class="uk">Світла</span></button><span aria-hidden="true">/</span><button class="sw"><span class="en">Dark</span><span class="uk">Темна</span></button></nav></header>
 <svg viewBox="0 0 1440 810" aria-hidden="true"><path d="M437 329L497 298H560L600 245H692 M394 343L340 389V514L448 591 M514 617H625L665 655H765 M845 638H922L966 572H1032V554L981 502V399 M1002 394V329L1040 283L1145 237 M978 388L1055 497H1111L1222 629"/></svg>
 <section><h1 data-i18n="title">Explore<br>my work.</h1><button class="tile" style="--x:21.52777777777778%;--y:20.37037037037037%;--w:17.291666666666668%;--t:94.77911646586345%"><img alt="" class="day" src="img/about-day.webp" width="444" height="444"><img alt="" class="night" src="img/about-night.webp" width="444" height="444"><span data-i18n="t0">About Me</span></button><button class="tile" style="--x:42.916666666666664%;--y:7.654320987654321%;--w:17.083333333333332%;--t:94.3089430894309%"><img alt="" class="day" src="img/unity-day.webp" width="888" height="888"><img alt="" class="night" src="img/unity-night.webp" width="888" height="888"><span data-i18n="t1">Unity</span></button><button class="tile" style="--x:57.291666666666664%;--y:26.790123456790123%;--w:17.77777777777778%;--t:94.140625%"><img alt="" class="day" src="img/ai-day.webp" width="888" height="888"><img alt="" class="night" src="img/ai-night.webp" width="888" height="888"><span data-i18n="t2">AI</span></button><button class="tile" style="--x:73.125%;--y:4.814814814814815%;--w:18.47222222222222%;--t:93.60902255639097%"><img alt="" class="day" src="img/ad-creator-day.webp" width="444" height="444"><img alt="" class="night" src="img/ad-creator-night.webp" width="444" height="444"><span data-i18n="t3">Ads Creator</span></button><button class="tile" style="--x:23.40277777777778%;--y:52.46913580246914%;--w:18.333333333333332%;--t:89.39393939393939%"><img alt="" class="day" src="img/work-experience-day.webp" width="444" height="443"><img alt="" class="night" src="img/work-experience-night.webp" width="444" height="443"><span data-i18n="t4">Work<br>Experience</span></button><button class="tile" style="--x:47.708333333333336%;--y:58.39506172839506%;--w:16.805555555555554%;--t:91.73553719008265%"><img alt="" class="day" src="img/white-deer-day.webp" width="443" height="443"><img alt="" class="night" src="img/white-deer-night.webp" width="443" height="443"><span data-i18n="t5">Founder<br>White Deer</span></button><button class="tile" style="--x:77.36111111111111%;--y:52.345679012345684%;--w:18.125%;--t:90.80459770114942%"><img alt="" class="day" src="img/vibe-coder-day.webp" width="443" height="443"><img alt="" class="night" src="img/vibe-coder-night.webp" width="443" height="443"><span data-i18n="t6">Vibe Coder</span></button></section><address class="contacts"><a class="c" href="https://www.linkedin.com/in/valerii-karbovskyi/" target="_blank" rel="noopener"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.3 3.5A1.8 1.8 0 1 1 5.3 7a1.8 1.8 0 0 1 0-3.5ZM3.7 8.7h3.2V20H3.7V8.7Zm5.2 0H12v1.6c.5-.9 1.7-1.8 3.4-1.8 3.4 0 4 2.2 4 5.1V20h-3.2v-5.6c0-1.3 0-3-1.9-3s-2.2 1.5-2.2 2.9V20H8.9V8.7Z"/></svg><span>LinkedIn</span></a><div class="contact"><a class="c" href="mailto:karbovskyi.valerii@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.8 6.6 12 13l8.2-6.4"/></svg><span>karbovskyi.valerii@gmail.com</span></a><button class="copy" type="button" aria-label="Copy email address" title="Copy email"><svg class="ic-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/></svg><svg class="ic-done" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button><span class="copied" role="status" aria-live="polite"></span></div></address></article></main>
-<dialog><button aria-label="Close">×</button><div></div><h2></h2><p></p></dialog>
+<dialog><button aria-label="Close">×</button><div></div><h2></h2><p></p></dialog><dialog class="about-modal" aria-labelledby="ab-title"><button class="ab-close" type="button" aria-label="Close">×</button><div class="ab-scroll"></div></dialog>
 <script>
 const root=document.documentElement,buttons=document.querySelectorAll('nav button'),modal=document.querySelector('dialog');
 function theme(dark){root.classList.toggle('dark',dark);buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(Boolean(i)===dark)))}
@@ -110,7 +135,7 @@ function setLang(l){
  const cb=document.querySelector('.contacts .copy');cb.setAttribute('aria-label',d.copy);cb.title=d.copyTitle;
  modal.querySelector('button').setAttribute('aria-label',d.close);
  langMenu.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
- try{localStorage.lang=lang}catch{}
+ try{localStorage.lang=lang}catch{}if(document.querySelector('.about-modal')?.open)renderAbout();
 }
 function menu(open){langMenu.hidden=!open;langBtn.setAttribute('aria-expanded',String(open))}
 langBtn.onclick=e=>{e.stopPropagation();menu(langMenu.hidden);if(!langMenu.hidden)langMenu.querySelector('[aria-pressed=true]').focus()};
@@ -120,8 +145,39 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!langMenu.hidden){m
 let saved;try{saved=localStorage.lang}catch{}
 setLang(saved||'en');
 
+
+const ABOUT={
+ en:{title:'About Me',hello:'Hi! My name is Valerii Karbovskyi.',intro:'In this section, I\'ll briefly answer a few questions so you can get to know me a little better.',
+  rows:[
+   {h:'Why I love my work',ol:['I can create anything I can imagine, and I really love creating. Especially large, complex systems.','There\'s a special pleasure in finishing the work and simply watching everything run smoothly and beautifully together.','I enjoy intellectual challenges, puzzles of a sort, and there\'s never a shortage of them here.','Modern AI tools free us from routine and give us much more freedom, so now we can build far more complex projects, and do it much faster. It\'s hard not to be excited about that. (The key is to master these tools first.)']},
+   {h:'How I got into development',p:'I\'ve always loved math because it describes all kinds of phenomena, patterns, and the very laws of the universe. I see beauty in that. I\'m especially fond of visualizations of mathematical laws and processes. So at some point I started making small, simple visualizations in Unity, just for myself, to understand a topic better. Then I realized I could make games too, and they bring together everything I enjoy: math, intellectual challenges, and creativity.'},
+   {h:'How I approach my work',ol:['First, I get a clear understanding of the task, requirements, and constraints, so I can focus on what\'s really needed right now and take the shortest path to the result.','Then I break complex things down into simple, independent parts. That makes the solution easier to develop, change, and maintain.','And finally, \u201cdone\u201d for me means the system does everything it\'s required to do, and nothing more.']}
+  ],outro:'You can learn about my projects and experience in the other sections.'},
+ uk:{title:'Про мене',hello:'Привіт! Моє ім\'я Валерій Карбовський.',intro:'У цьому розділі я коротко відповім на кілька запитань, аби ви дізналися про мене трохи більше.',
+  rows:[
+   {h:'Чому мені подобається моя робота',ol:['Я можу створювати все, що тільки зможу уявити, а створювати я дуже люблю. Особливо великі комплексні системи.','Окреме задоволення \u2013 завершити роботу й просто дивитися, як гарно та злагоджено все працює.','Мені подобаються інтелектуальні виклики, такі собі головоломки, а тут їх завжди вистачає.','Сучасні AI-інструменти звільняють нас від рутини й розв\'язують руки, тож тепер можна створювати значно складніші проєкти й робити це набагато швидше. І це не може не захоплювати. (Головне \u2013 спочатку ці інструменти опанувати.)']},
+   {h:'Як я прийшов у розробку',p:'Мені завжди подобалася математика, бо вона описує різні явища, закономірності й узагалі закони світобудови. Я бачу в цьому красу. Особливо мені подобаються візуалізації математичних законів і процесів. Тож свого часу я почав робити в Unity маленькі прості візуалізації для себе, щоб краще розібратися в якійсь темі. А потім зрозумів, що можу робити й ігри, де поєднується все, що мені подобається: математика, інтелектуальні виклики й творчість.'},
+   {h:'Як я підходжу до роботи',ol:['Спершу розбираюся в завданні, вимогах та умовах, щоб займатися тим, що справді потрібно зараз, і рухатися до результату найкоротшим шляхом.','Потім розбиваю складне на прості, незалежні частини. Так рішення легше розвивати, змінювати й підтримувати.','І нарешті, \u00abготово\u00bb для мене \u2013 це коли система робить усе, що від неї вимагається, і нічого зайвого.']}
+  ],outro:'Про мої проєкти й досвід можна дізнатися в інших розділах.'}
+};
+const aboutModal=document.querySelector('.about-modal');
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function renderAbout(){
+ const d=ABOUT[lang]||ABOUT.en,box=aboutModal.querySelector('.ab-scroll'),head=el('div','ab-head'),bust=el('div','ab-bust'),txt=el('div');
+ bust.append(...Array.from(document.querySelectorAll('.tile')[0].querySelectorAll('img'),a=>a.cloneNode()));
+ const h=el('h2','ab-serif',d.title);h.id='ab-title';
+ txt.append(h,el('p','ab-hello ab-serif',d.hello),el('p','ab-intro',d.intro));
+ head.append(bust,el('span','ab-vl'),txt);
+ const rows=d.rows.map(r=>{const row=el('div','ab-row'),body=el('div');
+  if(r.ol){const ol=el('ol');r.ol.forEach(t=>ol.append(el('li',null,t)));body.append(ol)}else body.append(el('p',null,r.p));
+  row.append(el('h3','ab-serif',r.h),el('span','ab-vl'),body);return row});
+ box.replaceChildren(head,...rows,el('p','ab-outro ab-serif',d.outro));
+ aboutModal.querySelector('.ab-close').setAttribute('aria-label',I18N[lang].close);
+}
+aboutModal.querySelector('.ab-close').onclick=()=>aboutModal.close();
+aboutModal.onclick=e=>{if(e.target===aboutModal)aboutModal.close()};
 document.querySelectorAll('.tile').forEach((b,i)=>b.onclick=()=>{modal.querySelector('div').replaceChildren(...Array.from(b.querySelectorAll('img'),a=>a.cloneNode()));modal.querySelector('h2').innerText=b.innerText.replaceAll('\n',' ');modal.querySelector('p').textContent=I18N[lang].details[i];modal.showModal()});
-modal.querySelector('button').onclick=()=>modal.close();modal.onclick=e=>{if(e.target===modal)modal.close()}
+document.querySelectorAll('.tile')[0].onclick=()=>{renderAbout();aboutModal.showModal();aboutModal.querySelector('.ab-scroll').scrollTop=0};modal.querySelector('button').onclick=()=>modal.close();modal.onclick=e=>{if(e.target===modal)modal.close()}
 
 const copyBtn=document.querySelector('.contacts .copy'),copied=document.querySelector('.contacts .copied');let copyTimer;copyBtn.onclick=async()=>{const t='karbovskyi.valerii@gmail.com';try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.append(a);a.select();document.execCommand('copy');a.remove()}copyBtn.classList.add('done');copied.textContent=I18N[lang].copied;clearTimeout(copyTimer);copyTimer=setTimeout(()=>{copyBtn.classList.remove('done');copied.textContent=''},1800)};
 </script></html>
