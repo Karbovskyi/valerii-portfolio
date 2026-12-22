@@ -73,7 +73,7 @@ nav button:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
 .ab-scroll{overflow:auto;margin:14px 8px 14px 0;padding:clamp(12px,2.4vw,36px) clamp(14px,4.6vw,66px) clamp(14px,2vw,30px) clamp(20px,5vw,72px);scrollbar-width:thin;scrollbar-color:var(--accent) transparent}
 .ab-scroll::-webkit-scrollbar{width:6px}.ab-scroll::-webkit-scrollbar-thumb{background:var(--accent);border-radius:6px}
 .ab-head,.ab-row{display:grid;grid-template-columns:minmax(170px,27%) 1px 1fr;gap:clamp(18px,3vw,44px)}.ab-head{align-items:center;padding:0 0 clamp(20px,2.4vw,30px)}.ab-head .ab-bust{width:min(100%,170px);justify-self:center}.ab-head>div:last-child{padding-right:52px}
-.ab-head .ab-bust img{width:100%;margin:0;filter:none}
+.ab-head .ab-bust img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;margin:0;filter:none;border-radius:50%;border:2px solid var(--accent);padding:5px;background:var(--bg);box-sizing:border-box}.ab-head .ab-bust{width:min(100%,180px)}
 .ab-head .ab-vl,.ab-row .ab-vl{align-self:stretch;background:var(--line)}
 .ab-serif{font-family:'PT Serif',Georgia,'Times New Roman',serif}
 .ab-head h2{font-size:clamp(30px,3.6vw,54px);font-weight:700;letter-spacing:.02em;text-transform:uppercase;line-height:1.05}
@@ -164,7 +164,7 @@ const aboutModal=document.querySelector('.about-modal');
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 function renderAbout(){
  const d=ABOUT[lang]||ABOUT.en,box=aboutModal.querySelector('.ab-scroll'),head=el('div','ab-head'),bust=el('div','ab-bust'),txt=el('div');
- bust.append(...Array.from(document.querySelectorAll('.tile')[0].querySelectorAll('img'),a=>a.cloneNode()));
+ const ph=el('img','ab-photo');ph.src='img/valerii.webp';ph.alt=lang==='uk'?'Валерій Карбовський':'Valerii Karbovskyi';ph.width=ph.height=480;bust.append(ph);
  const h=el('h2','ab-serif',d.title);h.id='ab-title';
  txt.append(h,el('p','ab-hello ab-serif',d.hello),el('p','ab-intro',d.intro));
  head.append(bust,el('span','ab-vl'),txt);
