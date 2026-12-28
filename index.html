@@ -86,6 +86,43 @@ nav button:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
 .ab-row ol{list-style:none;margin:0;padding:0;display:grid;gap:clamp(10px,1vw,14px);counter-reset:ab}
 .ab-row li{counter-increment:ab;display:grid;grid-template-columns:34px 1fr;gap:16px;align-items:start;font-size:clamp(14px,1.08vw,17px);line-height:1.6}
 .ab-row li:before{content:counter(ab);display:grid;place-items:center;width:32px;height:32px;box-sizing:border-box;border:2px solid var(--accent);border-radius:50%;margin-left:-12px;font-family:'PT Serif',Georgia,serif;font-weight:700;font-size:15px;line-height:1;margin-top:-.1em}
+.ab-head .ab-links{margin-top:1.1em}
+.ab-head .ab-links a{display:inline-flex;align-items:center;padding:.7em 1.4em;border:1px solid var(--accent);border-radius:50px;background:var(--accent);color:#000;font-weight:400;font-size:clamp(14px,1.08vw,17px);line-height:1.2;transition:filter .2s}
+html:not(.dark) .ab-head .ab-links a{background:#a9ad5c;color:#000}
+.ab-head .ab-links a:hover{filter:brightness(1.1)}
+.ab-head .ab-links a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+/* White Deer header: title, then role and dates on one line, then the summary and the button. */
+.about-modal[data-page="5"] .ab-head h2{margin-left:-.09em}
+.about-modal[data-page="5"] .ab-hello{display:inline-block;margin:.5em .8em 0 0}
+.about-modal[data-page="5"] .ab-head .ab-dates{display:inline-block;margin:0}
+.about-modal[data-page="5"] .ab-intro{margin-top:1.3em;color:var(--fg)}
+.about-modal[data-page="5"] .ab-head .ab-links{margin-top:1.5em}
+@media(min-width:721px){.about-modal[data-page="5"] .ab-head>div:last-child{align-self:end;display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;padding:0}
+.about-modal[data-page="5"] .ab-head .ab-bust{width:min(100%,154px)}
+.about-modal[data-page="5"] .ab-head h2{grid-column:1/-1}
+.about-modal[data-page="5"] .ab-hello{white-space:nowrap}.about-modal[data-page="5"] .ab-head .ab-dates{grid-column:2/-1;white-space:nowrap}
+.about-modal[data-page="5"] .ab-intro{grid-column:1/3;align-self:end}
+.about-modal[data-page="5"] .ab-head .ab-links{grid-column:3;align-self:end;margin:0 0 0 24px;white-space:nowrap}}
+.ab-tech{margin:0;font-size:clamp(14px,1.08vw,17px);line-height:1.75}
+.ab-wide{grid-template-columns:1fr;align-content:start;gap:clamp(16px,1.6vw,24px)}.ab-wide .ab-vl{display:none}
+.ab-tech>div{display:grid;grid-template-columns:minmax(170px,27%) 1fr;gap:clamp(18px,3vw,44px);padding:clamp(14px,1.3vw,19px) 0;border-top:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
+.ab-tech>div:last-child{padding-bottom:0}
+.ab-tech dt{font-weight:700;line-height:1.45;padding-top:.15em}.ab-tech dd{margin:0}
+.ab-tech .nb{white-space:nowrap}.ab-tech .dot{color:var(--accent);font-weight:700;margin:0 .3em 0 .55em}
+@media(max-width:720px){.ab-tech>div{grid-template-columns:1fr;gap:4px}}
+/* Header text is the same size in every window. In the Unity and AI headers it sits low beside the icon, with the jump button on the right. */
+.about-modal .ab-head h2{font-size:clamp(26px,3vw,44px)}
+.about-modal[data-page="1"] .ab-head h2{margin-left:-.07em}
+.about-modal .ab-hello{font-size:clamp(17px,1.5vw,22px)}
+.about-modal .ab-intro{font-size:clamp(13px,1vw,16px)}
+@media(min-width:721px){.about-modal:is([data-page="1"],[data-page="2"]) .ab-head>div:last-child{align-self:end;display:grid;grid-template-columns:1fr auto;column-gap:24px;padding:0}
+/* The cube and chip pictures are empty at the top, so they are pulled up to sit level with the text. */
+.about-modal[data-page="2"] .ab-head .ab-bust{width:min(100%,205px);margin-top:-62px}
+.about-modal[data-page="1"] .ab-head .ab-bust{width:min(100%,205px);margin-top:-50px}
+.about-modal:is([data-page="1"],[data-page="2"]) .ab-head :is(h2,.ab-hello){grid-column:1/-1}
+.about-modal:is([data-page="1"],[data-page="2"]) .ab-head .ab-links{grid-column:2;grid-row:3;margin:14px 0 0;white-space:nowrap}
+.about-modal:is([data-page="1"],[data-page="2"]) .ab-intro{align-self:center;margin:14px 0 0}}
+.ab-row>div:last-child>p+p{margin-top:.8em}
 .ab-row .ab-about{margin-bottom:clamp(12px,1.2vw,18px)}
 .ab-outro{margin:0;border-top:1px solid var(--line);padding-top:clamp(18px,2vw,26px);text-align:center;font-size:clamp(16px,1.35vw,21px);font-style:italic;color:color-mix(in srgb,var(--fg) 85%,transparent)}
 @media(max-width:720px){.ab-head{grid-template-columns:96px 1px 1fr;gap:16px}.ab-head>div:last-child{padding-right:36px}.ab-row{grid-template-columns:1fr;gap:12px}.ab-row .ab-vl{display:none}.ab-row h3:after{margin-top:.45em}.ab-row li{grid-template-columns:30px 1fr;gap:12px}.ab-row li:before{width:28px;height:28px;font-size:13px;margin-left:-10px}.about-modal .ab-close{width:38px;height:38px;font-size:22px}}
@@ -122,7 +159,7 @@ const I18N={
   details:['Valerii Karbovskyi · Senior Unity Developer and founder of White Deer.','Game development in Unity.','Artificial intelligence in creative and development workflows.','Creative work for advertising.','Unity development, ad creation and founding White Deer.','White Deer · Founded by Valerii Karbovskyi.','AI-assisted coding and prototyping.'],
   doc:'Valerii Karbovskyi — Senior Unity Developer',desc:'Explore Valerii Karbovskyi’s portfolio — Unity development, AI, ad creation and White Deer.',
   langLabel:'Language',themeLabel:'Color theme',copy:'Copy email address',copyTitle:'Copy email',copied:'Copied',close:'Close'},
- uk:{code:'UA',privacy:'Приватність',privacyText:'Сайт збирає статистику відвідувань без cookies: які розділи відкривають і за яким посиланням прийшли.',title:'Мої<br>роботи.',t0:'Про мене',t1:'Unity',t2:'ШІ',t3:'Рекламні креативи',t4:'Досвід<br>роботи',t5:'Засновник<br>White Deer',t6:'Проєкти',
+ uk:{code:'UA',privacy:'Приватність',privacyText:'Сайт збирає статистику відвідувань без cookies: які розділи відкривають і за яким посиланням прийшли.',title:'Мої<br>роботи.',t0:'Про мене',t1:'Unity',t2:'AI',t3:'Рекламні креативи',t4:'Досвід<br>роботи',t5:'Засновник<br>White Deer',t6:'Проєкти',
   details:['Валерій Карбовський · Senior Unity Developer і засновник White Deer.','Розробка ігор на Unity.','Штучний інтелект у творчих і робочих процесах розробки.','Креативи для реклами.','Розробка на Unity, створення реклами та заснування White Deer.','White Deer · Засновник — Валерій Карбовський.','Програмування та прототипування за допомогою ШІ.'],
   doc:'Валерій Карбовський — Senior Unity Developer',desc:'Портфоліо Валерія Карбовського — розробка на Unity, ШІ, створення реклами та White Deer.',
   langLabel:'Мова',themeLabel:'Колірна тема',copy:'Копіювати email',copyTitle:'Копіювати email',copied:'Скопійовано',close:'Закрити'}
@@ -164,29 +201,137 @@ const ABOUT={
   ],outro:'Про мої проєкти й досвід можна дізнатися в інших розділах.'}
 };
 const WORK={"en": {"title": "Work Experience", "hello": "Senior / Lead Unity Developer", "rows": [{"h": "White Deer", "role": "Founder & Technical Lead | Senior Unity Developer", "dates": "September 2025 – Present", "links": [{"u": "https://1valera.itch.io/bagh-chal", "t": "itch.io/bagh-chal"}, {"u": "https://1valera.itch.io/penrose-tiling", "t": "itch.io/penrose-tiling"}], "ul": [["Team Building & Technical Leadership", "Built and currently lead a game development team, setting technical direction, overseeing Unity game development, coordinating development efforts, and guiding exploration of AI-assisted development workflows."], ["AI Workflow Research", "Exploring how AI tools can support real-world game development workflows by testing different approaches, evaluating their limitations, and identifying where AI provides meaningful value."], ["AI Adoption Strategy", "Developing a practical approach to team-wide AI adoption, helping shift development workflows toward a human-AI collaboration model where developers understand AI capabilities and limitations, delegate tasks effectively, and retain ownership of critical technical decisions."], ["Human-AI Workflow Design", "Designing repeatable workflows that support effective human-AI collaboration by organizing shared knowledge, defining AI-assisted task delegation patterns, and establishing clear boundaries between AI responsibilities and developer ownership."]]}, {"h": "Education Studios", "role": "Unity Developer", "dates": "March 2023 – March 2025", "links": [{"u": "https://youtu.be/XomqcpmQ10Y", "t": "Video showcase"}], "p": "A large multi-genre game that helps children explore the real world through play.", "ul": [["Owned the project architecture", "designed the technical foundation that lets independent gameplay systems work as a whole."], ["Built the infrastructure for a large game world", "with seamless location transitions and level-building tools.", " "], ["Created a data-driven level configuration system", "that allows new game content to be added without code changes.", " "], ["Developed NPC AI, dialogue, quests, inventory, and UI.", "", " "], ["Mentored junior developers", "and improved the team's engineering practices.", " "]]}, {"h": "Avirise", "role": "Unity Developer", "dates": "April 2022 – December 2022", "links": [{"u": "https://youtube.com/shorts/hOHfoz7wZb4", "t": "Video showcase 1"}, {"u": "https://youtu.be/lDw3QHXAKU0", "t": "Video showcase 2"}], "p": "Hyper-casual mobile games built from scratch in tandem with a game designer.", "ul": [["Created 5 games,", "taking each one from idea to release.", " "], ["Took full ownership of the technical side,", "from architecture to gameplay mechanics.", " "], ["Optimized games", "made by the studio's other teams.", " "]]}, {"h": "Ampli", "role": "Unity & C# Mentor", "dates": "February 2022 – August 2022", "links": [{"u": "https://ampli.com.ua/", "t": "ampli.com.ua"}], "p": "A tech accelerator for teenagers.", "ul": [["Taught Unity game development", "and C# programming fundamentals.", " "], ["Mentored students on their own games,", "from choosing an idea to a finished project.", " "], ["Conducted code reviews", "and helped students build strong coding habits.", " "]]}, {"h": "Tsukat", "role": null, "dates": "September 2021 – October 2021", "links": [{"u": "https://tsukat.com/", "t": "tsukat.com"}], "ul": [["VR Simulation Development", "Implemented VR simulations for Oculus Quest 2 using the company’s internal simulation framework."]]}, {"h": "BiniBambini", "role": "Unity Developer", "dates": "January 2019 – August 2021", "links": [{"u": "https://binibambini.com/", "t": "binibambini.com"}, {"u": "https://www.youtube.com/watch?v=1YzHC2YD0rg", "t": "Video showcase"}], "p": "A large educational game that teaches children to read, write, and count.", "ul": [["Developed educational mini-games with Entitas ECS,", "from structural design to implementation.", " "], ["Created unique gameplay mechanics", "tailored to specific learning goals.", " "], ["Drove improvements to the team's ECS workflow:", "gathered issues, solved them together with the software architect, and rolled out the changes.", " "]]}]}, "uk": {"title": "Досвід роботи", "hello": "Senior / Lead Unity Developer", "rows": [{"h": "White Deer", "role": "Founder & Technical Lead | Senior Unity Developer", "dates": "Вересень 2025 – дотепер", "links": [{"u": "https://1valera.itch.io/bagh-chal", "t": "itch.io/bagh-chal"}, {"u": "https://1valera.itch.io/penrose-tiling", "t": "itch.io/penrose-tiling"}], "ul": [["Формування команди й технічне лідерство", "Створив і нині очолюю команду розробки ігор: задаю технічний напрям, керую розробкою ігор на Unity, координую роботу команди та спрямовую дослідження робочих процесів розробки з допомогою AI."], ["Дослідження AI-процесів", "Досліджую, як AI-інструменти можуть підтримувати реальні процеси розробки ігор: випробовую різні підходи, оцінюю їхні обмеження та визначаю, де AI дає відчутну користь."], ["Стратегія впровадження AI", "Розробляю практичний підхід до впровадження AI в усій команді, допомагаючи перевести робочі процеси на модель співпраці людини й AI, де розробники розуміють можливості та обмеження AI, ефективно делегують завдання й зберігають відповідальність за ключові технічні рішення."], ["Проєктування процесів співпраці людини й AI", "Створюю відтворювані робочі процеси для ефективної співпраці людини й AI: упорядковую спільні знання, визначаю шаблони делегування завдань AI та встановлюю чіткі межі між зоною відповідальності AI і розробника."]]}, {"h": "Education Studios", "role": "Unity Developer", "dates": "Березень 2023 – березень 2025", "links": [{"u": "https://youtu.be/XomqcpmQ10Y", "t": "Відео"}], "p": "Велика мультижанрова гра, у якій діти граючи пізнають реальний світ.", "ul": [["Відповідав за архітектуру проєкту", "спроєктував технічний фундамент, на якому незалежні ігрові системи працюють як єдине ціле."], ["Побудував інфраструктуру великого світу", "з безшовними переходами між локаціями та інструментами для створення рівнів.", " "], ["Створив систему конфігурації рівнів на основі даних,", "яка дозволяє додавати новий ігровий контент без змін у коді.", " "], ["Розробив AI персонажів, діалоги, квести, інвентар та UI.", "", " "], ["Менторив молодших розробників", "і вдосконалював інженерні практики команди.", " "]]}, {"h": "Avirise", "role": "Unity Developer", "dates": "Квітень 2022 – грудень 2022", "links": [{"u": "https://youtube.com/shorts/hOHfoz7wZb4", "t": "Відео 1"}, {"u": "https://youtu.be/lDw3QHXAKU0", "t": "Відео 2"}], "p": "Гіперказуальні мобільні ігри, створені з нуля в парі з геймдизайнером.", "ul": [["Створив 5 ігор,", "провівши кожну від ідеї до релізу.", " "], ["Самостійно відповідав за всю технічну частину:", "від архітектури до ігрових механік.", " "], ["Оптимізував ігри", "інших команд студії.", " "]]}, {"h": "Ampli", "role": "Ментор з Unity та C#", "dates": "Лютий 2022 – серпень 2022", "links": [{"u": "https://ampli.com.ua/", "t": "ampli.com.ua"}], "p": "Технологічний акселератор для підлітків.", "ul": [["Викладав розробку ігор на Unity", "та основи програмування на C#.", " "], ["Менторив студентів у роботі над власними іграми:", "від вибору ідеї до готового проєкту.", " "], ["Проводив код-рев'ю", "та формував у студентів культуру написання якісного коду.", " "]]}, {"h": "Tsukat", "role": null, "dates": "Вересень 2021 – жовтень 2021", "links": [{"u": "https://tsukat.com/", "t": "tsukat.com"}], "ul": [["Розробка VR-симуляцій", "Реалізовував VR-симуляції для Oculus Quest 2 на внутрішньому фреймворку симуляцій компанії."]]}, {"h": "BiniBambini", "role": "Unity Developer", "dates": "Січень 2019 – серпень 2021", "links": [{"u": "https://binibambini.com/", "t": "binibambini.com"}, {"u": "https://www.youtube.com/watch?v=1YzHC2YD0rg", "t": "Відео"}], "p": "Велика освітня гра, яка вчить дітей читати, писати й рахувати.", "ul": [["Розробляв навчальні мініігри на Entitas ECS:", "від проєктування структури до реалізації.", " "], ["Створював унікальні ігрові механіки", "під конкретні освітні цілі.", " "], ["Відповідав за розвиток ECS-підходу в команді:", "збирав проблеми, розв'язував їх разом з архітектором і впроваджував зміни.", " "]]}]}};
+const DEER={
+ en:{title:'White Deer',hello:'Founder & Studio Lead',dates:'September 2025 – Present',intro:'A studio I built from scratch: a community of about 50 people, a permanent team of 7, and already 5 games.',
+  links:[{u:'https://whitedeerorganization.github.io/',t:'Studio website'}],
+  rows:[
+   {h:'Philosophy',p:['Games should bring people together. White Deer makes them for those who want to spend time with each other: families, couples, and groups of friends.','A good game is a shared intellectual experience. By solving a problem together, people get to know each other better, and that is where its true value lies. There are few games like this on mobile, and we decided to change that.']},
+   {h:'The Beginning',p:['White Deer started as a community where developers, artists, designers, and managers met, shared their experience, and tried their hand at joint projects.','I wanted to give people a place to learn something new and find like-minded people, so I began inviting them, setting up a shared space, and growing the community.']},
+   {h:'The Team',p:['I interviewed about 50 people from different fields: developers, game designers, artists, sound designers, managers, and others. It was an incredible experience.','Once the community had taken shape, the second stage began: building a permanent team. Today it has 7 people.','It was meant to be much bigger. But Russia is waging a senseless war of extermination against Ukrainians. Every day, Russia kills our people. Every day, it wipes our cities off the face of the earth. Ukrainians today have no chance to do anything but survive and fight for life: their own, their families\', and their country\'s.','Despite this, the team keeps working. As volunteers, by their own choice, and with a simple goal: to bring something useful and well made into the world.','I am proud of these people.']},
+   {h:'My Responsibilities',ol:['Studio vision: goals, values, and working principles.','Studio growth: strategy, project selection, and priorities.','Team growth: training, mentoring, and everyone\'s professional development.','Motivation: dealing with burnout, conflicts, and anything else that gets in the way of effective work.','Technical foundation: architecture, standards, and codebase quality.']}
+  ]},
+ uk:{title:'White Deer',hello:'Засновник і керівник',dates:'Вересень 2025 – зараз',intro:'Студія, яку я побудував з нуля: ком\'юніті приблизно з 50 людей, постійна команда із 7 і вже 5 ігор.',
+  links:[{u:'https://whitedeerorganization.github.io/',t:'Сайт студії'}],
+  rows:[
+   {h:'Філософія',p:['Ігри мають об\'єднувати людей. White Deer створює їх для тих, хто хоче провести час разом: для родини, пари чи компанії друзів.','Хороша гра – це спільний інтелектуальний досвід. Розв\'язуючи задачу разом, люди краще пізнають одне одного, і в цьому її головна цінність. На мобільних пристроях таких ігор мало, і ми вирішили це змінити.']},
+   {h:'Початок',p:['White Deer починалася як ком\'юніті, де розробники, художники, дизайнери й менеджери знайомилися, обмінювалися досвідом і пробували себе у спільних проєктах.','Я хотів дати людям місце, де можна навчитися нового й знайти однодумців, тож почав запрошувати їх, облаштовувати спільний простір і розвивати ком\'юніті.']},
+   {h:'Команда',p:['Я провів співбесіди приблизно з 50 людьми різних спеціальностей: розробниками, геймдизайнерами, художниками, саунд-дизайнерами, менеджерами та іншими. Це був неймовірний досвід.','Коли ком\'юніті сформувалося, настав другий етап: створення постійної команди. Сьогодні в ній 7 людей.','Вона мала бути набагато більшою. Але Росія веде проти українців безглузду війну на знищення. Щоденно Росія вбиває наших людей. Щоденно стирає з землі наші міста. Українці сьогодні не мають змоги займатися нічим, крім виживання та боротьби за життя: своє, своїх рідних і своєї країни.','Попри це команда продовжує працювати. На волонтерських засадах, за власним вибором і з простою метою: приносити у світ щось корисне та якісне.','Я пишаюся цими людьми.']},
+   {h:'Мої обов\'язки',ol:['Бачення студії: цілі, цінності та принципи роботи.','Розвиток студії: стратегія, вибір проєктів і пріоритети.','Розвиток команди: навчання, менторство й професійний ріст кожного.','Мотивація: боротьба з вигоранням, конфліктами й усім, що заважає працювати ефективно.','Технічний фундамент: архітектура, стандарти та якість кодової бази.']}
+  ]}
+};
+const UNITY={
+ en:{title:"Unity",hello:"Full-cycle development: from architecture to release",intro:"Platforms: Android, iOS, WebGL, VR, PC",jump:{to:"tech",t:"Technologies"},
+  rows:[
+   {h:"Technical Leadership",ul:[["Lead projects through the full cycle,", " from idea to release and ongoing support.", ""], ["Set the project's technical direction", " and own the key decisions.", ""], ["Turn project goals into a technical plan:", " milestones, priorities, and risks.", ""], ["Shape the development process", " and set engineering standards for the team.", ""], ["Mentor developers", " and help them grow more independent.", ""]]},
+   {h:"Architecture",ul:[["Design architecture around the project's requirements:", " its scale, team, and growth plans.", ""], ["Build the core infrastructure", " all other game systems rely on: initialization, state management, and resource management.", ""], ["Split the game into loosely coupled modules", " with clear responsibilities that can be developed, tested, and replaced independently.", ""], ["Audit existing projects,", " identify technical debt, and plan step-by-step refactoring.", ""]]},
+   {h:"Gameplay Systems",ul:[["Turn game design ideas", " into scalable technical solutions.", ""], ["Develop gameplay mechanics,", " from a prototype that tests the idea to the final implementation.", ""], ["Create interconnected gameplay systems:", " progression, economy, inventory, crafting, quests, and dialogue.", ""], ["Develop online multiplayer", " for turn-based games.", ""], ["Design UI architecture", " for games with many screens and states.", ""]]},
+   {h:"Game AI",ul:[["Create characters", " that explore the world, remember what they see, and make their own decisions.", ""], ["Build team behavior:", " coordination, task distribution, and knowledge sharing.", ""], ["Implement character movement:", " navigation, pathfinding, and obstacle avoidance.", ""]]},
+   {h:"Integrations & Optimization",ul:[["Integrate games", " with servers and databases.", ""], ["Connect external services:", " analytics, crash reporting, and remote configuration.", ""], ["Build game monetization:", " ads and in-app purchases.", ""], ["Ensure stable game performance", " on target devices.", ""]]},
+   {h:"Technologies",id:"tech",dl:[
+    ["Core", "Unity, C#, Git, CI/CD, GitHub Actions"],
+    ["Architecture", "OOP, SOLID, Design Patterns, Dependency Injection, ECS, Event-Driven Architecture, Data-Driven Design, MVP, MVVM"],
+    ["Frameworks & Libraries", "Zenject, VContainer, UniTask, UniRx, Addressables, DOTS (Entities, Jobs, Burst), Entitas"],
+    ["Game AI", "FSM, HFSM, Behavior Trees, Utility AI, GOAP, NavMesh, A* Pathfinding Project Pro"],
+    ["Gameplay & UI", "Input System, Physics, uGUI, UI Toolkit, Localization"],
+    ["Graphics & Animation", "URP, Cinemachine, Timeline, Animancer, Final IK, DOTween, PrimeTween"],
+    ["Optimization", "Unity Profiler, Memory Profiler, Frame Debugger, Android Profiler"],
+    ["Backend & Analytics", "REST API, Firebase (Realtime Database, Analytics, Crashlytics, Remote Config)"],
+    ["Publishing & Monetization", "Google Play Console, Unity IAP, AdMob Mediation"],
+    ["Tools", "Editor Tooling, Odin Inspector"],
+    ["Management", "Agile, Scrum, Code Review"]]}
+  ]},
+ uk:{title:"Unity",hello:"Повний цикл розробки: від архітектури до релізу",intro:"Платформи: Android, iOS, WebGL, VR, ПК",jump:{to:"tech",t:"Технології"},
+  rows:[
+   {h:"Технічне лідерство",ul:[["Веду проєкти повним циклом:", " від ідеї до релізу та подальшої підтримки.", ""], ["Визначаю технічний напрям проєкту", " та відповідаю за ключові рішення.", ""], ["Перетворюю цілі проєкту на технічний план:", " етапи, пріоритети, ризики.", ""], ["Вибудовую процес розробки", " та встановлюю інженерні стандарти для команди.", ""], ["Менторю розробників", " і розвиваю їхню самостійність.", ""]]},
+   {h:"Архітектура",ul:[["Проєктую архітектуру відповідно до вимог проєкту:", " його масштабу, складу команди та перспектив розвитку.", ""], ["Будую базову інфраструктуру,", " на яку спираються всі інші системи гри: ініціалізацію, керування станами й ресурсами.", ""], ["Розділяю гру на модулі", " з чіткою відповідальністю та слабкою зв'язністю, які можна незалежно розвивати, тестувати й замінювати.", ""], ["Проводжу аудит наявних проєктів,", " виявляю технічний борг і планую поетапний рефакторинг.", ""]]},
+   {h:"Ігрові системи",ul:[["Перетворюю ідеї геймдизайну", " на масштабовані технічні рішення.", ""], ["Розробляю ігрові механіки:", " від прототипу для перевірки ідеї до фінальної реалізації.", ""], ["Створюю взаємопов'язані ігрові системи:", " прогресію, економіку, інвентар, крафт, квести, діалоги.", ""], ["Розробляю онлайн-мультиплеєр", " для покрокових ігор.", ""], ["Проєктую архітектуру інтерфейсів", " для ігор із великою кількістю екранів і станів.", ""]]},
+   {h:"Ігровий AI",ul:[["Створюю персонажів,", " які досліджують світ, запам'ятовують побачене й самостійно ухвалюють рішення.", ""], ["Будую командну поведінку:", " координацію, розподіл завдань, обмін знаннями.", ""], ["Реалізую пересування персонажів:", " навігацію, пошук шляху, обхід перешкод.", ""]]},
+   {h:"Інтеграції та оптимізація",ul:[["Інтегрую ігри", " із серверами та базами даних.", ""], ["Підключаю зовнішні сервіси:", " аналітику, звіти про збої, віддалені налаштування.", ""], ["Вибудовую монетизацію гри:", " рекламу та внутрішні покупки.", ""], ["Забезпечую стабільну продуктивність гри", " на цільових пристроях.", ""]]},
+   {h:"Технології",id:"tech",dl:[
+    ["Основа", "Unity, C#, Git, CI/CD, GitHub Actions"],
+    ["Архітектура", "OOP, SOLID, Design Patterns, Dependency Injection, ECS, Event-Driven Architecture, Data-Driven Design, MVP, MVVM"],
+    ["Фреймворки та бібліотеки", "Zenject, VContainer, UniTask, UniRx, Addressables, DOTS (Entities, Jobs, Burst), Entitas"],
+    ["Ігровий AI", "FSM, HFSM, Behavior Trees, Utility AI, GOAP, NavMesh, A* Pathfinding Project Pro"],
+    ["Геймплей та UI", "Input System, Physics, uGUI, UI Toolkit, Localization"],
+    ["Графіка та анімація", "URP, Cinemachine, Timeline, Animancer, Final IK, DOTween, PrimeTween"],
+    ["Оптимізація", "Unity Profiler, Memory Profiler, Frame Debugger, Android Profiler"],
+    ["Бекенд та аналітика", "REST API, Firebase (Realtime Database, Analytics, Crashlytics, Remote Config)"],
+    ["Публікація та монетизація", "Google Play Console, Unity IAP, AdMob Mediation"],
+    ["Інструменти", "Editor Tooling, Odin Inspector"],
+    ["Керування", "Agile, Scrum, Code Review"]]}
+  ]}
+};
+const AI={
+ en:{title:"AI",hello:"Agentic systems for development and AI in games",intro:"Integrations: Unity, Blender, GitHub, CI/CD",jump:{to:"tech",t:"Technologies"},
+  rows:[
+   {h:"Agentic Systems",ul:[["Design teams of AI agents", " with clear roles, permissions, and responsibilities.", ""], ["Build a process", " in which agents take a task from idea to verified result.", ""], ["Develop autonomous agents", " for recurring development tasks.", ""], ["Define which decisions belong to the agent", " and which stay with a human.", ""]]},
+   {h:"AI in the Product",ul:[["Integrate language models", " into game systems.", ""], ["Give models access to the knowledge", " their decisions rely on.", ""], ["Keep the game stable", " regardless of model latency and failures.", ""]]},
+   {h:"Knowledge & Context",ul:[["Design a knowledge base", " shared by the team and the agents.", ""], ["Manage the context", " an agent receives for each task.", ""], ["Develop skills", " that capture the project's processes and standards.", ""]]},
+   {h:"Integrations",ul:[["Develop MCP servers", " that let agents work with the game and its tools.", ""], ["Integrate agents", " with Unity, Blender, and GitHub.", ""], ["Embed agents", " into CI/CD.", ""]]},
+   {h:"Quality & Security",ul:[["Measure agent performance", " with evals.", ""], ["Track agent actions,", " errors, and costs.", ""], ["Select models", " based on the balance of quality and cost.", ""], ["Set guardrails for agents", " and protect systems against prompt injection.", ""]]},
+   {h:"Team Adoption",ul:[["Train developers", " to work with agents.", ""], ["Establish shared rules for working with AI", " across the team.", ""]]},
+   {h:"Technologies",id:"tech",dl:[
+    ["Core", "Python, LLM API, MCP"],
+    ["Agents", "Claude Code, Claude Agent SDK, Skills, Subagents, Hooks"],
+    ["Approaches", "Multi-Agent Orchestration, Context Engineering, Prompt Engineering, Tool Calling, Structured Outputs, RAG, Human-in-the-Loop"],
+    ["Quality", "Evals, Tracing, Guardrails"],
+    ["Integrations", "Unity MCP, Blender MCP"],
+    ["Infrastructure", "GitHub Actions, Docker, Vector Database"]]}
+  ]},
+ uk:{title:"AI",hello:"Агентні системи для розробки та AI в іграх",intro:"Інтеграції: Unity, Blender, GitHub, CI/CD",jump:{to:"tech",t:"Технології"},
+  rows:[
+   {h:"Агентні системи",ul:[["Проєктую команди AI-агентів", " із чіткими ролями, правами та відповідальністю.", ""], ["Вибудовую процес,", " у якому агенти ведуть задачу від ідеї до перевіреного результату.", ""], ["Розробляю автономних агентів", " для регулярних задач розробки.", ""], ["Визначаю, які рішення ухвалює агент,", " а які лишаються за людиною.", ""]]},
+   {h:"AI у продукті",ul:[["Вбудовую мовні моделі", " в ігрові системи.", ""], ["Реалізую доступ моделі до знань,", " на яких ґрунтуються її рішення.", ""], ["Забезпечую стабільну роботу гри", " незалежно від затримок і збоїв моделі.", ""]]},
+   {h:"Знання та контекст",ul:[["Проєктую базу знань,", " спільну для команди та агентів.", ""], ["Керую контекстом,", " який агент отримує для кожної задачі.", ""], ["Розробляю скіли,", " що закріплюють процеси та стандарти проєкту.", ""]]},
+   {h:"Інтеграції",ul:[["Розробляю MCP-сервери,", " через які агенти працюють з грою та інструментами.", ""], ["Інтегрую агентів", " з Unity, Blender та GitHub.", ""], ["Вбудовую агентів", " у CI/CD.", ""]]},
+   {h:"Якість і безпека",ul:[["Вимірюю якість роботи агентів", " за допомогою evals.", ""], ["Відстежую дії, помилки та вартість", " роботи агентів.", ""], ["Підбираю моделі", " за співвідношенням якості та вартості.", ""], ["Встановлюю обмеження для агентів", " і захищаю системи від prompt injection.", ""]]},
+   {h:"Впровадження в команду",ul:[["Навчаю розробників", " працювати з агентами.", ""], ["Встановлюю єдині правила роботи з AI", " для всієї команди.", ""]]},
+   {h:"Технології",id:"tech",dl:[
+    ["Основа", "Python, LLM API, MCP"],
+    ["Агенти", "Claude Code, Claude Agent SDK, Skills, Subagents, Hooks"],
+    ["Підходи", "Multi-Agent Orchestration, Context Engineering, Prompt Engineering, Tool Calling, Structured Outputs, RAG, Human-in-the-Loop"],
+    ["Якість", "Evals, Tracing, Guardrails"],
+    ["Інтеграції", "Unity MCP, Blender MCP"],
+    ["Інфраструктура", "GitHub Actions, Docker, Vector Database"]]}
+  ]}
+};
 const aboutModal=document.querySelector('.about-modal');
-let richPage=0;const RICH={0:{d:()=>ABOUT,photo:true},4:{d:()=>WORK}};
+let richPage=0;const RICH={0:{d:()=>ABOUT,photo:true},1:{d:()=>UNITY},2:{d:()=>AI},4:{d:()=>WORK},5:{d:()=>DEER}};
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function linkList(links){const ls=el('p','ab-links');links.forEach(x=>{const a=el('a',null,x.t+' \u2197');a.href=x.u;a.target='_blank';a.rel='noopener';ls.append(a)});return ls}
+/* Splits a list on commas outside brackets; short names never break across lines. */
+function techItems(dd,list){
+ const items=list.split(/,\s*(?![^(]*\))/);
+ items.forEach((t,i)=>{const last=i===items.length-1,s=el('span',t.length<32?'nb':null,t);if(!last)s.append(el('span','dot','\u2022'));dd.append(s);if(!last)dd.append(' ')});
+}
+function jumpLink(j){
+ const p=el('p','ab-links'),a=el('a',null,j.t+' \u2193');a.href='#'+j.to;
+ a.onclick=e=>{e.preventDefault();const box=aboutModal.querySelector('.ab-scroll'),row=box.querySelector('[data-row="'+j.to+'"]');
+  /* A short last section gets just enough height to scroll its top divider out of view. */
+  row.style.minHeight=Math.ceil(box.clientHeight-parseFloat(getComputedStyle(box).paddingBottom))+6+'px';
+  box.scrollTo({top:Math.ceil(box.scrollTop+row.getBoundingClientRect().top-box.getBoundingClientRect().top)+row.clientTop+2,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+ p.append(a);return p}
 function renderRich(){
  const page=RICH[richPage],d=page.d()[lang]||page.d().en,box=aboutModal.querySelector('.ab-scroll'),head=el('div','ab-head'),pic=el('div','ab-bust'),txt=el('div');
  if(page.photo){const ph=el('img','ab-photo');ph.src='img/valerii.webp';ph.alt=lang==='uk'?'Валерій Карбовський':'Valerii Karbovskyi';ph.width=ph.height=480;pic.append(ph)}
  else pic.append(...Array.from(document.querySelectorAll('.tile')[richPage].querySelectorAll('img'),a=>a.cloneNode()));
  const h=el('h2','ab-serif',d.title);h.id='ab-title';
- txt.append(h,el('p','ab-hello ab-serif',d.hello));if(d.intro)txt.append(el('p','ab-intro',d.intro));
+ txt.append(h,el('p','ab-hello ab-serif',d.hello));if(d.dates)txt.append(el('p','ab-dates',d.dates));if(d.intro)txt.append(el('p','ab-intro',d.intro));if(d.links)txt.append(linkList(d.links));if(d.jump)txt.append(jumpLink(d.jump));
  head.append(pic,el('span','ab-vl'),txt);
- const rows=d.rows.map(r=>{const row=el('div','ab-row'),side=el('div','ab-side'),body=el('div');
+ const rows=d.rows.map(r=>{const row=el('div','ab-row');if(r.id)row.dataset.row=r.id;if(r.dl)row.classList.add('ab-wide');const side=el('div','ab-side'),body=el('div');
   side.append(el('h3','ab-serif',r.h));
   if(r.role)side.append(el('p','ab-role',r.role));
   if(r.dates)side.append(el('p','ab-dates',r.dates));
-  if(r.links&&r.links.length){const ls=el('p','ab-links');r.links.forEach(x=>{const a=el('a',null,x.t+' \u2197');a.href=x.u;a.target='_blank';a.rel='noopener';ls.append(a)});side.append(ls)}
+  if(r.links&&r.links.length)side.append(linkList(r.links));
   if(r.ol){const ol=el('ol');r.ol.forEach(t=>ol.append(el('li',null,t)));body.append(ol)}
   else if(r.ul){if(r.p)body.append(el('p','ab-about',r.p));const ul=el('ul');r.ul.forEach(([b,t,sep=': '])=>{const li=el('li'),sp=el('span');sp.append(el('b',null,b+sep),t);li.append(sp);ul.append(li)});body.append(ul)}
-  else body.append(el('p',null,r.p));
+  else if(r.dl){const dl=el('dl','ab-tech');r.dl.forEach(([k,v])=>{const g=el('div'),dd=el('dd');techItems(dd,v);g.append(el('dt',null,k),dd);dl.append(g)});body.append(dl)}
+  else body.append(...[r.p].flat().map(t=>el('p',null,t)));
   row.append(side,el('span','ab-vl'),body);return row});
  box.replaceChildren(head,...rows);if(d.outro)box.append(el('p','ab-outro ab-serif',d.outro));
  aboutModal.querySelector('.ab-close').setAttribute('aria-label',I18N[lang].close);
 }
-function openRich(i){richPage=i;renderRich();aboutModal.showModal();aboutModal.querySelector('.ab-scroll').scrollTop=0}
+function openRich(i){richPage=i;aboutModal.dataset.page=i;renderRich();aboutModal.showModal();aboutModal.querySelector('.ab-scroll').scrollTop=0}
 aboutModal.querySelector('.ab-close').onclick=()=>aboutModal.close();
 aboutModal.onclick=e=>{if(e.target===aboutModal)aboutModal.close()};
 document.querySelectorAll('.tile').forEach((b,i)=>b.onclick=()=>{modal.querySelector('div').replaceChildren(...Array.from(b.querySelectorAll('img'),a=>a.cloneNode()));modal.querySelector('h2').innerText=b.innerText.replaceAll('\n',' ');modal.querySelector('p').textContent=I18N[lang].details[i];modal.showModal()});
