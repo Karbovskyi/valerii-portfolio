@@ -155,11 +155,11 @@ function switchSky(dark){
 buttons.forEach((b,i)=>b.onclick=()=>switchSky(Boolean(i)));
 
 const I18N={
- en:{code:'EN',privacy:'Privacy',privacyText:'This site collects visit statistics without cookies: which sections are opened and which link visitors came from.',title:'Explore<br>my work.',t0:'About Me',t1:'Unity',t2:'AI',t3:'Ads Creator',t4:'Work<br>Experience',t5:'Founder<br>White Deer',t6:'Projects',
+ en:{code:'EN',privacy:'Privacy',privacyText:'This site collects visit statistics without cookies: which sections and links are opened and which link visitors came from.',title:'Explore<br>my work.',t0:'About Me',t1:'Unity',t2:'AI',t3:'Ads Creator',t4:'Work<br>Experience',t5:'Founder<br>White Deer',t6:'Projects',
   details:['Valerii Karbovskyi · Senior Unity Developer and founder of White Deer.','Game development in Unity.','Artificial intelligence in creative and development workflows.','Creative work for advertising.','Unity development, ad creation and founding White Deer.','White Deer · Founded by Valerii Karbovskyi.','AI-assisted coding and prototyping.'],
   doc:'Valerii Karbovskyi — Senior Unity Developer',desc:'Explore Valerii Karbovskyi’s portfolio — Unity development, AI, ad creation and White Deer.',
   langLabel:'Language',themeLabel:'Color theme',copy:'Copy email address',copyTitle:'Copy email',copied:'Copied',close:'Close'},
- uk:{code:'UA',privacy:'Приватність',privacyText:'Сайт збирає статистику відвідувань без cookies: які розділи відкривають і за яким посиланням прийшли.',title:'Мої<br>роботи.',t0:'Про мене',t1:'Unity',t2:'AI',t3:'Рекламні креативи',t4:'Досвід<br>роботи',t5:'Засновник<br>White Deer',t6:'Проєкти',
+ uk:{code:'UA',privacy:'Приватність',privacyText:'Сайт збирає статистику відвідувань без cookies: які розділи й посилання відкривають і за яким посиланням прийшли.',title:'Мої<br>роботи.',t0:'Про мене',t1:'Unity',t2:'AI',t3:'Рекламні креативи',t4:'Досвід<br>роботи',t5:'Засновник<br>White Deer',t6:'Проєкти',
   details:['Валерій Карбовський · Senior Unity Developer і засновник White Deer.','Розробка ігор на Unity.','Штучний інтелект у творчих і робочих процесах розробки.','Креативи для реклами.','Розробка на Unity, створення реклами та заснування White Deer.','White Deer · Засновник — Валерій Карбовський.','Програмування та прототипування за допомогою ШІ.'],
   doc:'Валерій Карбовський — Senior Unity Developer',desc:'Портфоліо Валерія Карбовського — розробка на Unity, ШІ, створення реклами та White Deer.',
   langLabel:'Мова',themeLabel:'Колірна тема',copy:'Копіювати email',copyTitle:'Копіювати email',copied:'Скопійовано',close:'Закрити'}
@@ -356,6 +356,7 @@ onClick('.tile','section_opened',(e,i)=>({section:I18N.en['t'+i].replace(/<br>/g
 onClick('.contacts a[href*="linkedin.com"]','linkedin_clicked');
 onClick('.contacts a[href^="mailto:"]','email_clicked');
 onClick('.contacts .copy','email_copied');
+aboutModal.addEventListener('click',e=>{const a=e.target.closest('.ab-links a[target="_blank"]');if(a)track('link_opened',{link:a.href})});
 onClick('.lang-menu button','language_selected',e=>({selected:e.dataset.lang}));
 onClick('nav button','theme_selected',(e,i)=>({selected:i?'dark':'light'}));
 onClick('.privacy','privacy_opened');
